@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>InternChatbot</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div class="shell">
+
+  <div class="header">
+    <div class="brand">
+      <div class="brand-mark">IC</div>
+      <div>
+        <div class="brand-name">InternChatbot</div>
+        <div class="brand-sub">your ai learning buddy</div>
+      </div>
+    </div>
+    <div class="live-badge">
+      <div class="pulse"></div>
+      LIVE
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="feed" id="feed">
+    <div class="welcome" id="welcome">
+      <div class="welcome-greeting">Hey intern, welcome! 👋</div>
+      <div class="welcome-title">Got questions?<br/><strong>I've got answers.</strong></div>
+      <div class="welcome-desc">I'm InternChatbot — your AI learning buddy. Ask me anything about tech, coding, AI, or your internship. No pressure!</div>
+      <div class="suggestions">
+        <button class="sug" onclick="useSug(this)">What is an API?</button>
+        <button class="sug" onclick="useSug(this)">Explain machine learning</button>
+        <button class="sug" onclick="useSug(this)">Tips for my internship</button>
+        <button class="sug" onclick="useSug(this)">Help me debug my code</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="composer">
+    <div class="input-box">
+      <textarea id="inp" rows="1" placeholder="Ask me anything…" onkeydown="onKey(event)" oninput="grow(this)"></textarea>
+      <button class="send-btn" id="sendBtn" onclick="send()" title="Send">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"/>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+        </svg>
+      </button>
+    </div>
+    <div class="hint-row">
+      <span class="hint">↵ send &nbsp;·&nbsp; ⇧↵ new line</span>
+      <span class="hint" id="charCount"></span>
+    </div>
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
